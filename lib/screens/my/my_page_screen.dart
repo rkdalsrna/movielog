@@ -19,6 +19,12 @@ class MyPageScreen extends StatelessWidget {
         centerTitle: false,
         title: const Text('내 프로필', style: AppTextStyles.appBarTitle),
         actions: [
+          IconButton(
+            tooltip: '앱 정보',
+            onPressed: () => context.push('/my/about'),
+            icon: const Icon(Icons.info_outline),
+            color: AppColors.primary,
+          ),
           TextButton(
             onPressed: auth.storageCleanupInProgress ? null : auth.logout,
             child: const Text(
@@ -52,10 +58,7 @@ class MyPageScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             title: const Text('내가 등록한 평점'),
-            trailing: const Icon(
-              Icons.chevron_right,
-              color: AppColors.primary,
-            ),
+            trailing: const Icon(Icons.chevron_right, color: AppColors.primary),
             onTap: () => context.push('/my/ratings'),
           ),
           const SizedBox(height: 8),
@@ -65,10 +68,7 @@ class MyPageScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             title: const Text('내 즐겨찾기'),
-            trailing: const Icon(
-              Icons.chevron_right,
-              color: AppColors.primary,
-            ),
+            trailing: const Icon(Icons.chevron_right, color: AppColors.primary),
             onTap: () => context.push('/my/favorites'),
           ),
           const SizedBox(height: 28),
@@ -115,10 +115,7 @@ class _ProfileSection extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          Text(
-            nickname ?? '내 정보를 불러오는 중이에요',
-            style: AppTextStyles.titleLarge,
-          ),
+          Text(nickname ?? '내 정보를 불러오는 중이에요', style: AppTextStyles.titleLarge),
           const SizedBox(height: 8),
           Text(
             email ?? '',
