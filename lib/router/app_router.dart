@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../data/services/rating_api_service.dart';
 import '../data/services/member_api_service.dart';
 import '../data/services/favorite_api_service.dart';
+import '../data/services/app_info_service.dart';
 import '../data/models/tmdb_movie_dto.dart';
 import '../core/session/session_guard.dart';
 import '../view_models/favorites_view_model.dart';
@@ -13,6 +14,7 @@ import '../view_models/my_ratings_view_model.dart';
 import '../view_models/learning_member_session.dart';
 import '../view_models/auth_view_model.dart';
 import '../view_models/edit_profile_view_model.dart';
+import '../view_models/about_view_model.dart';
 import '../screens/my/my_ratings_screen.dart';
 import '../screens/favorites_screen.dart';
 import '../screens/movie_search_screen.dart';
@@ -231,7 +233,10 @@ class AppRouter {
                     GoRoute(
                       path: 'about',
                       parentNavigatorKey: AppRouter.rootNavigatorKey,
-                      builder: (context, state) => const AboutScreen(),
+                      builder: (context, state) => ChangeNotifierProvider(
+                        create: (_) => AboutViewModel(AppInfoService())..load(),
+                        child: const AboutScreen(),
+                      ),
                     ),
                     GoRoute(
                       path: 'ratings', // /my Route 아래의 자식, root Navigator에 표시

@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
+import '../../view_models/about_view_model.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
+  static const routePath = '/my/about';
+
   @override
   Widget build(BuildContext context) {
+    final versionLabel = context.watch<AboutViewModel>().versionLabel;
+
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -17,12 +23,12 @@ class AboutScreen extends StatelessWidget {
         top: false,
         child: ListView(
           padding: const EdgeInsets.fromLTRB(27, 54, 27, 32),
-          children: const [
-            _AppIdentity(),
-            SizedBox(height: 30),
-            _TmdbCard(),
-            SizedBox(height: 29),
-            _OpenSourceSection(),
+          children: [
+            _AppIdentity(versionLabel: versionLabel),
+            const SizedBox(height: 30),
+            const _TmdbCard(),
+            const SizedBox(height: 29),
+            const _OpenSourceSection(),
           ],
         ),
       ),
@@ -31,7 +37,9 @@ class AboutScreen extends StatelessWidget {
 }
 
 class _AppIdentity extends StatelessWidget {
-  const _AppIdentity();
+  const _AppIdentity({required this.versionLabel});
+
+  final String versionLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -46,9 +54,9 @@ class _AppIdentity extends StatelessWidget {
         const SizedBox(height: 46),
         const Text('MovieLog', style: AppTextStyles.titleLarge),
         const SizedBox(height: 11),
-        const Text(
-          '버전 1.0.0 (1)',
-          style: TextStyle(
+        Text(
+          '버전 $versionLabel',
+          style: const TextStyle(
             color: AppColors.gray,
             fontSize: 14,
             fontWeight: FontWeight.w400,
